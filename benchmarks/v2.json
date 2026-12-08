@@ -1,0 +1,247 @@
+{
+  "rows": [
+    {
+      "kind": "clean",
+      "truth": 40,
+      "bpm": 40.0,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.08933166699716821,
+      "stability": "Stable"
+    },
+    {
+      "kind": "clean",
+      "truth": 60,
+      "bpm": 60.0,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.08906212501460686,
+      "stability": "Stable"
+    },
+    {
+      "kind": "clean",
+      "truth": 63,
+      "bpm": 63.0,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.09050854103406891,
+      "stability": "Stable"
+    },
+    {
+      "kind": "clean",
+      "truth": 72,
+      "bpm": 72.0,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.0886789170326665,
+      "stability": "Stable"
+    },
+    {
+      "kind": "clean",
+      "truth": 90,
+      "bpm": 90.0,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.09001062501920387,
+      "stability": "Stable"
+    },
+    {
+      "kind": "clean",
+      "truth": 107,
+      "bpm": 107.0,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.08999424998182803,
+      "stability": "Stable"
+    },
+    {
+      "kind": "clean",
+      "truth": 120,
+      "bpm": 120.0,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.08882462501060218,
+      "stability": "Stable"
+    },
+    {
+      "kind": "clean",
+      "truth": 126,
+      "bpm": 126.0,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.09147550002671778,
+      "stability": "Stable"
+    },
+    {
+      "kind": "clean",
+      "truth": 140,
+      "bpm": 140.0,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.09031075000530109,
+      "stability": "Stable"
+    },
+    {
+      "kind": "clean",
+      "truth": 180,
+      "bpm": 180.0,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.09174233296653256,
+      "stability": "Stable"
+    },
+    {
+      "kind": "clean",
+      "truth": 107.53,
+      "bpm": 107.53,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.08970308298012242,
+      "stability": "Stable"
+    },
+    {
+      "kind": "straight",
+      "truth": 93.7,
+      "bpm": 93.7,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": "4/4",
+      "label": "4/4",
+      "seconds": 0.09010129101807252,
+      "stability": "Stable"
+    },
+    {
+      "kind": "odd",
+      "truth": 93.7,
+      "bpm": 93.7,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": "5/4",
+      "label": "5/4",
+      "seconds": 0.10039612499531358,
+      "stability": "Stable"
+    },
+    {
+      "kind": "compound",
+      "truth": 93.7,
+      "bpm": 93.7,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": "6/8",
+      "label": "6/8",
+      "seconds": 0.09208554099313915,
+      "stability": "Stable"
+    },
+    {
+      "kind": "syncopated",
+      "truth": 93.7,
+      "bpm": 93.7,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": "4/4",
+      "label": null,
+      "seconds": 0.09143195796059445,
+      "stability": "Stable"
+    },
+    {
+      "kind": "missing",
+      "truth": 93.7,
+      "bpm": 93.7,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.09050462499726564,
+      "stability": "Stable"
+    },
+    {
+      "kind": "octave",
+      "truth": 93.7,
+      "bpm": 187.4,
+      "beat_f1": 0.6666666666666666,
+      "bar_f1": 0.6666666666666666,
+      "meter": null,
+      "label": null,
+      "seconds": 0.09429699997417629,
+      "stability": "Stable"
+    },
+    {
+      "kind": "quiet",
+      "truth": 93.7,
+      "bpm": 93.7,
+      "beat_f1": 0.9714285714285714,
+      "bar_f1": 0.4444444444444444,
+      "meter": null,
+      "label": null,
+      "seconds": 0.10340912500396371,
+      "stability": "Stable"
+    },
+    {
+      "kind": "noise",
+      "truth": 93.7,
+      "bpm": 93.73,
+      "beat_f1": 0.8831168831168831,
+      "bar_f1": 0.8421052631578947,
+      "meter": null,
+      "label": null,
+      "seconds": 0.10216679202858359,
+      "stability": "Stable"
+    },
+    {
+      "kind": "drift",
+      "truth": null,
+      "bpm": 103.2,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.09393258398631588,
+      "stability": "Gradual tempo drift"
+    },
+    {
+      "kind": "step",
+      "truth": null,
+      "bpm": 117.7,
+      "beat_f1": 1.0,
+      "bar_f1": 1.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.09630287502659485,
+      "stability": "Variable"
+    },
+    {
+      "kind": "aperiodic",
+      "truth": null,
+      "bpm": null,
+      "beat_f1": 0.0,
+      "bar_f1": 0.0,
+      "meter": null,
+      "label": null,
+      "seconds": 0.09611545799998567,
+      "stability": "Undetermined"
+    }
+  ],
+  "peak_rss_mib": 150.421875
+}

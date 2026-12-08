@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>TempoLab offline click onset verification</title>
+<button id="run">Render click timing tests</button><pre id="log"></pre>
+<script src="../static/grid.js"></script><script>
+async function verify(){
+  const rows=[];
+  for(const seconds of [30,180,300,600]){
+    const sr=22050, context=new OfflineAudioContext(1,seconds*sr,sr);
+    const track=new ClickTrack(null,null,{value:0});
+    track.context=context;track.master=context.createGain();track.master.connect(context.destination);
+    track.accents=new Set();
+    const expected=[];
+    for(let i=0;.12+i*.497<seconds-.08;i++){
+      const t=.12+i*.497;expected.push(t);
+      if(i%4===0)track.accents.add(t);
+      track.preset=Object.keys(clickPresets)[i%5];
+      track.click(t,t);
+    }
+    const pcm=(await context.startRendering()).getChannelData(0);
+    const onsets=[];
+    let last=-sr;
+    for(let i=0;i<pcm.length;i++){
+      if(Math.abs(pcm[i])>.0001 && i-last>sr*.1){onsets.push(i/sr);last=i;}
+    }
+    if(onsets.length!==expected.length)throw Error('Missing or extra rendered clicks at '+seconds+' s');
+    const ms=onsets.map((t,i)=>1000*(t-expected[i]));
+    if(ms.some(e=>Math.abs(e)>1))throw Error('Rendered onset exceeded 1 ms at '+seconds+' s');
+    rows.push({seconds,count:ms.length,first_ms:ms[0],middle_ms:ms[Math.floor(ms.length/2)],last_ms:ms.at(-1),max_abs_ms:Math.max(...ms.map(Math.abs))});
+    document.getElementById('log').textContent=JSON.stringify(rows,null,2);
+  }
+  document.title='PASS';
+}
+document.getElementById('run').onclick=()=>verify().catch(e=>{document.title='FAIL';document.getElementById('log').textContent=e.message;});
+if(location.search==='?run')document.getElementById('run').click();
+</script>

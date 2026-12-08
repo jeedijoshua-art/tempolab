@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TempoLab V1.0.0 — Precision Audio Analysis</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<span class="brandmark">∿</span>
+<div>
+<strong>TempoLab <small>V1.0.0</small></strong>
+<small>PRECISION AUDIO ANALYSIS</small>
+</div>
+</div>
+<span class="local">
+<i>
+</i> PROCESSED LOCALLY</span>
+</header>
+<section id="upload" class="panel upload">
+<div id="drop" class="drop" tabindex="0">
+<div class="upload-icon">↥</div>
+<h2>Drop your audio here</h2>
+<p>or choose a file from your computer</p>
+<button id="browse" class="secondary">Browse files</button>
+<input id="file" type="file" accept=".mp3,.wav,.m4a,.flac,.aiff,.aif,.ogg" hidden>
+<div class="formats">MP3 · WAV · M4A · FLAC · AIFF · OGG</div>
+</div>
+<div id="selected" class="selected" hidden>
+<span id="fileinfo">
+</span>
+<button id="analyze">Analyse Audio <span>↗</span>
+</button>
+</div>
+<div id="progress" class="progress" hidden>
+<span class="spinner">
+</span>
+<span id="stage">
+</span>
+</div>
+<p id="error" class="error" role="alert">
+</p>
+</section>
+<section id="results" hidden>
+<div class="section-title">
+<div>
+<div class="eyebrow">ANALYSIS COMPLETE</div>
+<h2>Track overview</h2>
+</div>
+<button id="reset" class="secondary">Analyse another file</button>
+</div>
+<div class="metrics">
+<article class="panel metric primary">
+<span>TEMPO</span>
+<div>
+<strong id="bpm">—</strong> <em>BPM</em>
+</div>
+<small id="bpmconfidence">
+</small>
+</article>
+<article class="panel metric">
+<span>TIME SIGNATURE</span>
+<div>
+<strong id="meter">—</strong>
+</div>
+<small id="meterconfidence">
+</small>
+</article>
+<article class="panel metric">
+<span>TEMPO STABILITY</span>
+<div>
+<strong class="smallvalue" id="stability">—</strong>
+</div>
+<small id="range">
+</small>
+</article>
+</div>
+<div class="panel player">
+<div class="panel-head">
+<div>
+<div class="eyebrow">BEAT GRID</div>
+<h3>Listen & verify</h3>
+</div>
+<span class="legend">
+<b>
+</b> Beat <b>
+</b> Tentative downbeat</span>
+</div>
+<div id="viewport">
+<canvas id="wave" aria-label="Beat grid; click to seek">
+</canvas>
+<i id="head">
+</i>
+</div>
+<div class="tools">
+<label>Zoom <input id="zoom" type="range" min="1" max="24" value="1">
+</label>
+<label>View position <input id="pan" type="range" min="0" max="1" step=".001" value="0">
+</label>
+</div>
+<div class="controls">
+<button id="play" class="play" aria-label="Play">▶</button>
+<span id="current">0:00</span>
+<input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+<span id="duration">0:00</span>
+<label>Volume <input type="range" id="volume" min="0" max="1" value="0.8" step="0.01">
+</label>
+</div>
+<div class="metro">
+<label>
+<input id="metronome" type="checkbox"> Metronome overlay</label>
+<label>Click gain <input type="range" id="metrovolume" min="-60" max="18" value="0" step=".5"><output id="gainvalue">0 dB</output>
+</label>
+</div>
+<div class="tools">
+<button id="unity">Reset gain</button><label><input type="checkbox" id="mute">Mute click</label>
+<label>Accent <input type="range" id="accent" min="-12" max="9" step=".5" value="3"><output id="accentvalue">3 dB</output></label>
+<label>Click sound <select id="preset"><option value="classic">Classic digital</option><option value="woodblock">Woodblock</option><option value="cowbell">Cowbell</option><option value="soft">Soft</option><option value="sharp">Sharp studio</option></select></label>
+<label>Click peak <meter id="peak" min="0" max="1.6" high="1" value="0"></meter></label>
+<label>Grid <select id="mode">
+<option value="detected">Detected timestamps</option>
+<option value="manual">Manual beat grid</option><option value="fixed">Fixed BPM</option>
+</select>
+</label>
+<label>BPM <input type="number" id="manual" min="10" max="600" step=".01">
+</label>
+<select id="candidates" aria-label="Tempo candidates">
+</select>
+<button id="half">½ tempo</button>
+<button id="double">2× tempo</button>
+<button id="tap">Tap tempo</button>
+<label>Meter <select id="signature">
+</select>
+</label>
+<label>First beat (s) <input id="offset" type="number" step=".001" min="0">
+</label>
+<button data-ms="-100">−100 ms</button><button data-ms="100">+100 ms</button><button data-ms="-10">−10 ms</button>
+<button data-ms="-1">−1 ms</button>
+<button data-ms="1">+1 ms</button>
+<button data-ms="10">+10 ms</button>
+<button id="first">First beat here</button>
+<button id="bar">Downbeat here</button>
+<button id="movebeat">Move selected beat here</button><button id="restore">Reset to detected</button>
+</div>
+<p id="playerror" role="status">
+</p>
+<audio id="audio">
+</audio>
+</div>
+<div class="bottom">
+<article class="panel graph">
+<h3>Tempo over time</h3>
+<canvas id="graph" height="170" aria-label="Tempo graph">
+</canvas>
+</article>
+<article class="panel settings">
+<div class="panel-head">
+<div>
+<h3>Logic Pro settings</h3>
+</div>
+<button id="copy" class="secondary">Copy settings</button>
+</div>
+<dl id="logic">
+</dl>
+<p id="logicwarning">
+</p>
+</article>
+</div>
+<details class="panel details">
+<summary>Advanced analysis details</summary>
+<div id="details">
+</div>
+<div id="warnings">
+</div>
+</details>
+</section>
+</main>
+<script src="/static/grid.js"></script><script src="/static/app.js">
+</script>
+</body>
+</html>
