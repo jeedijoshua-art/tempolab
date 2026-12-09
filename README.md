@@ -1,13 +1,21 @@
-# TempoLab V1.0.0
+# TempoLab V1
 
-Run from the project directory on macOS. The interface and API share one local server.
+TempoLab is a local audio analysis tool for musicians. Drop in a recording to estimate its tempo and meter, inspect beats and downbeats on the waveform, and listen to the detected grid with a synchronized metronome. You can correct the grid by ear and copy the resulting settings into Logic Pro. Audio stays on your machine.
+
+**Version 1.0.0** · [Changelog](CHANGELOG.md) · [Accuracy and timing measurements](benchmarks/RELEASE.md)
+
+## Quick start on macOS
+
+Install Python 3.12 and make sure both `ffmpeg` and `ffprobe` are on your PATH. From a fresh checkout:
 
 ```sh
+git clone --branch V1 https://github.com/jeedijoshua-art/tempolab.git
 cd tempolab
+./setup.sh
 ./run.sh
 ```
 
-Open http://127.0.0.1:8000. Stop with Ctrl-C. On a fresh checkout run `./setup.sh` first using Python 3.12. FFmpeg and ffprobe must be on PATH. No weights, accounts or external services are required. If the port is busy, use `PORT=8001 ./run.sh`. An “operation not permitted” error during bind means the launching environment must allow loopback listeners.
+Open [TempoLab](http://127.0.0.1:8000). Setup creates a project-local virtual environment. On subsequent launches, run `./run.sh` from the project directory. Press **Ctrl-C** in the terminal to stop. If port 8000 is busy, use `PORT=8001 ./run.sh` and open port 8001.
 
 ## Working with a track
 
